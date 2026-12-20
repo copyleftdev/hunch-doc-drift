@@ -1,0 +1,4 @@
+{
+  "readme_command": "sprig export --format json notes.txt",
+  "cli_help": "Usage: sprig export --format FORMAT FILE\nFORMAT must be one of: json, csv."
+}

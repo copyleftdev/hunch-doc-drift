@@ -3,6 +3,12 @@
     [
       "choice",
       "eq",
+      "conflict",
+      "review"
+    ],
+    [
+      "choice",
+      "eq",
       "__review__",
       "review"
     ],

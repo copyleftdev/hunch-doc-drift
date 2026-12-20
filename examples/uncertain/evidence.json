@@ -1,0 +1,4 @@
+{
+  "readme_command": "sprig export --format xml notes.txt",
+  "cli_help": "Usage: sprig export --format FORMAT FILE"
+}

@@ -1,21 +1,22 @@
 {
   "spec": "0.2",
-  "id": "support-route",
+  "id": "doc-drift",
   "revision": "1",
   "model": "fixture-1",
   "requires": [
     "choice"
   ],
   "inputs": {
-    "ticket": "text"
+    "readme_command": "text",
+    "cli_help": "text"
   },
   "bindings": {
     "choice": [
-      "queue",
+      "compatibility",
       "choice"
     ],
     "confidence": [
-      "queue",
+      "compatibility",
       "confidence"
     ]
   }

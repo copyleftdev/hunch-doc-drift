@@ -1,20 +1,41 @@
-# Start a Hunch playbook
+# doc-drift
 
-[Use this template](https://github.com/copyleftdev/hunch-template/generate) to create a public repository you control. Clone your new repository and [install the Hunch CLI](https://github.com/copyleftdev/hunch-cli#install-the-release). This example uses the synthetic Support Route decision from [Hunch Draft 0.2](https://github.com/copyleftdev/hunch/tree/main/0.2). Keep customer records, evidence and credentials outside the repository.
+Does a README command contradict the CLI's own help? For example, `sprig export --format xml notes.txt` conflicts with help that explicitly limits formats to `json` and `csv`. Help that only says `--format FORMAT` leaves the question open.
 
-1. Pick your own lowercase recipe ID in `recipe.json`. Set the model identifier, inputs and bindings. Edit the ordered questions in `questions.json` and review rules in `policy.json`. The current example flags ambiguous choices or confidence below 92.5%.
-2. From this directory, run `hunch build . ../compiled.json` and `hunch validate ../compiled.json` with the Hunch CLI alpha 2. The output path must be new. No model or network is needed.
-3. Replace this README, review the Apache-2.0 license and preserve attribution. Commit the four source files, README and license. Push an annotated tag matching `hunch.toml`, initially `v1.0.0`. Never move a published tag. Increment the package version for a release and the recipe revision when compiled content changes.
-4. Add the `hunch-playbook` topic to opt into discovery. Use an independent repository, not a fork. Direct `hunch install owner/repo@1.0.0 output.json` works without the topic. Discovery is experimental and does not guarantee inclusion.
+This Hunch 0.2 playbook takes two text inputs: `readme_command` (one invocation) and `cli_help` (matching command and version). The `compatibility` question checks syntax and allowed values, not runtime success. It treats both strings as data. No command is executed.
 
-After reviewing and committing your changes on `main`, publish from your new repository:
+## Replay the synthetic examples
+
+Install the [released CLI](https://github.com/copyleftdev/hunch-cli/releases/tag/v0.1.0-alpha.3) with uv and Python 3.11+:
 
 ```sh
-git tag -a v1.0.0 -m 'First playbook release'
-git push origin main refs/tags/v1.0.0
-gh repo edit --add-topic hunch-playbook
+uv tool install https://github.com/copyleftdev/hunch-cli/releases/download/v0.1.0-alpha.3/hunch_playbooks-0.1.0a3-py3-none-any.whl
 ```
 
-The last command is optional and requires an authenticated GitHub CLI. [Refresh the index and search](https://github.com/copyleftdev/hunch-registry#readme) for your repository name. GitHub search may take time to reflect the topic. For a working example, see [Support Route](https://github.com/copyleftdev/hunch-support-route).
+With the uv tool bin directory on PATH, run from this checkout. Use a **new** output path each time. After installation these steps work offline.
 
-The four regular root files are data, not build scripts. Packaging profile 1 and the package version are independent of wire spec 0.2. Derived from the Hunch support routing example by splitting the source fields.
+```sh
+set -e
+hunch build . ../compiled.json
+hunch validate ../compiled.json
+for case in conflict compatible uncertain low-confidence; do
+  hunch replay ../compiled.json "examples/$case/record.json" "examples/$case/evidence.json"
+done
+```
+
+| Example | Recorded assessment | Expected `[decision, rule index]` |
+| --- | --- | --- |
+| conflict | XML explicitly excluded | `["review", 0]` |
+| compatible | JSON allowed | `["pass", 3]` |
+| uncertain | Allowed values unknown | `["review", 1]` |
+| low-confidence | JSON allowed, confidence 0.91 | `["review", 2]` |
+
+Policy checks conflict, then `__review__`, then confidence below 0.925. Only a compatible answer at or above that threshold passes. Review means inspect the example, not necessarily change it.
+
+Replay applies policy to a **recorded answer**. It does not infer an answer from new text. `fixture-1` identifies hand-authored synthetic records, not a live model. Each `record.json` repeats the request including the question and evidence; changing `evidence.json` alone is not a new assessment. Keep real records, credentials and private evidence out of version control.
+
+## Package and license
+
+Package 1.0.0, recipe `doc-drift@1`. The four package files are `hunch.toml`, `recipe.json`, `questions.json` and `policy.json`. Examples are for checkout-based replay, not part of the compiled recipe.
+
+[Apache-2.0](LICENSE). Adapted from [Hunch Template](https://github.com/copyleftdev/hunch-template) and the [Hunch CLI synthetic Support Route examples](https://github.com/copyleftdev/hunch-cli/tree/v0.1.0-alpha.3/0.2/examples). The recipe, question, policy, examples and documentation have been rewritten for CLI documentation review.

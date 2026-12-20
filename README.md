@@ -4,12 +4,16 @@ Does a README command contradict the CLI's own help? For example, `sprig export 
 
 This Hunch 0.2 playbook takes two text inputs: `readme_command` (one invocation) and `cli_help` (matching command and version). The `compatibility` question checks syntax and allowed values, not runtime success. It treats both strings as data. No command is executed.
 
-## Replay the synthetic examples
+## Try Doc Drift
 
-Install the [released CLI](https://github.com/copyleftdev/hunch-cli/releases/tag/v0.1.0-alpha.3) with uv and Python 3.11+:
+With Hunch CLI alpha 4 and an authenticated GitHub CLI (`gh auth login`), run `hunch try copyleftdev/hunch-doc-drift@1.1.0` to replay all four examples without cloning. From this checkout, `hunch try .` works offline. Find the package with `hunch search "README vs CLI help"`.
+
+## Replay the synthetic examples with the released CLI
+
+Install the [released CLI](https://github.com/copyleftdev/hunch-cli/releases/tag/v0.1.0-alpha.4) with uv and Python 3.11+:
 
 ```sh
-uv tool install https://github.com/copyleftdev/hunch-cli/releases/download/v0.1.0-alpha.3/hunch_playbooks-0.1.0a3-py3-none-any.whl
+uv tool install https://github.com/copyleftdev/hunch-cli/releases/download/v0.1.0-alpha.4/hunch_playbooks-0.1.0a4-py3-none-any.whl
 ```
 
 With the uv tool bin directory on PATH, run from this checkout. Use a **new** output path each time. After installation these steps work offline.
@@ -34,8 +38,16 @@ Policy checks conflict, then `__review__`, then confidence below 0.925. Only a c
 
 Replay applies policy to a **recorded answer**. It does not infer an answer from new text. `fixture-1` identifies hand-authored synthetic records, not a live model. Each `record.json` repeats the request including the question and evidence; changing `evidence.json` alone is not a new assessment. Keep real records, credentials and private evidence out of version control.
 
+## Maintain the fixtures
+
+If starting from a GitHub template, wait for `main` to contain the source files before cloning. GitHub can create the repository before copying its contents. If you cloned too early, fetch and check out `main` before making a first commit.
+
+1. Copy a case under `examples/` to a new lowercase slug. Invent a README command and matching help text for `evidence.json`. Copy the same object to `record.request.evidence` in `record.json`. Match the recipe's model, inputs and ordered questions, then supply a synthetic `answers.compatibility` choice, confidence and distribution. Both copies of the evidence will be public.
+2. Replay the new pair as above. In the optional root `hunch.examples.json` array, use the slug as `name`, embed the two JSON objects as `record` and `evidence`, and set `expected` to the checked `[decision, rule index]`. Rules start at 0; the default here is 3.
+3. Set `examples` in the optional root `hunch.discovery.json` to the array length. Run `sha256sum hunch.examples.json` and copy only the 64 lowercase hex digits into `demo`. Refresh this hash after any byte change, even whitespace, then rerun `hunch try .`.
+
 ## Package and license
 
-Package 1.0.0, recipe `doc-drift@1`. The four package files are `hunch.toml`, `recipe.json`, `questions.json` and `policy.json`. Examples are for checkout-based replay, not part of the compiled recipe.
+Local package 1.1.0 (unreleased), recipe `doc-drift@1`. The four package files are `hunch.toml`, `recipe.json`, `questions.json` and `policy.json`. Neither discovery metadata nor examples are part of the compiled recipe.
 
 [Apache-2.0](LICENSE). Adapted from [Hunch Template](https://github.com/copyleftdev/hunch-template) and the [Hunch CLI synthetic Support Route examples](https://github.com/copyleftdev/hunch-cli/tree/v0.1.0-alpha.3/0.2/examples). The recipe, question, policy, examples and documentation have been rewritten for CLI documentation review.

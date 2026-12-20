@@ -1,0 +1,14 @@
+{
+  "description": "Use this playbook to check documentation for README commands that contradict CLI help.",
+  "category": "documentation",
+  "keywords": [
+    "check",
+    "documentation",
+    "readme",
+    "cli",
+    "help",
+    "drift"
+  ],
+  "examples": 4,
+  "demo": "82e1c11856615f89ba5ccb3598c57a476cb3fbca71f040a4c559934aeb15f0b9"
+}

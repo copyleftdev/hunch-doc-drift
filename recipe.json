@@ -1,0 +1,22 @@
+{
+  "spec": "0.2",
+  "id": "support-route",
+  "revision": "1",
+  "model": "fixture-1",
+  "requires": [
+    "choice"
+  ],
+  "inputs": {
+    "ticket": "text"
+  },
+  "bindings": {
+    "choice": [
+      "queue",
+      "choice"
+    ],
+    "confidence": [
+      "queue",
+      "confidence"
+    ]
+  }
+}

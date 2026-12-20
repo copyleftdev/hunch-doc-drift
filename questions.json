@@ -1,0 +1,24 @@
+[
+  {
+    "id": "queue",
+    "kind": "choice",
+    "uses": [
+      "ticket"
+    ],
+    "instructions": "Select a queue. Choose __review__ if the request is ambiguous.",
+    "options": [
+      [
+        "billing",
+        "Payment issue"
+      ],
+      [
+        "technical",
+        "Service fault"
+      ],
+      [
+        "__review__",
+        "Ambiguous"
+      ]
+    ]
+  }
+]
